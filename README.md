@@ -1,49 +1,230 @@
-RBAC System - Role Based Access Control
-A production-ready Role-Based Access Control (RBAC) system built with Spring Boot 3, Spring Security, JWT, and H2 Database. This system provides complete user management, role management, and permission management with secure JWT authentication.
+# Role Based Access Control (RBAC) System
 
-📋 Table of Contents
-Features
-Technology Stack
-Prerequisites
-Getting Started
-Project Structure
-Database Schema
-API Documentation
-Default Credentials
-Testing with Postman
-H2 Database Console
-Security Configuration
-Error Handling
-Contributing
-License
-✨ Features
-✅ JWT Authentication - Secure token-based authentication
-✅ Role-Based Access Control - Fine-grained access control with roles and permissions
-✅ User Management - Complete CRUD operations for users
-✅ Role Management - Create, update, delete roles
-✅ Permission Management - Manage permissions at granular level
-✅ Secure APIs - All APIs protected with Spring Security
-✅ Layered Architecture - Controller, Service, Repository pattern
-✅ Exception Handling - Global exception handling with meaningful messages
-✅ Request Validation - Input validation using Jakarta Validation
-✅ Pagination Support - Paginated responses for list endpoints
-✅ H2 Database - Embedded database for development
-✅ Method-Level Security - Pre/Post authorization annotations
-🛠 Technology Stack
-Technology	Version
-Java	17+
-Spring Boot	3.1.5
-Spring Security	6.1.5
-Spring Data JPA	3.1.5
-JWT (JJWT)	0.12.3
-H2 Database	2.1.214
-Maven	3.8+
-Lombok	Latest
-📦 Prerequisites
-Before you begin, ensure you have the following installed:
+A secure Spring Boot backend application implementing **Role-Based Access Control (RBAC)** using **Spring Security** and **JWT Authentication**.
 
-Java 17 or higher
-Maven 3.8+
-Git
-Postman (for API testing)
-Your favorite IDE (IntelliJ IDEA, Eclipse, VS Code)
+This project allows users to:
+
+* Register and Login
+* Generate JWT Tokens
+* Access APIs based on Roles
+* Secure endpoints using Spring Security
+
+---
+
+# Technologies Used
+
+* Java 17
+* Spring Boot
+* Spring Security
+* JWT (JSON Web Token)
+* Spring Data JPA
+* MySQL
+* Maven
+* Lombok
+
+---
+
+# Project Structure
+
+```bash
+src/main/java/com/rbac
+│
+├── config
+│   ├── JwtAuthenticationFilter.java
+│   ├── JwtService.java
+│   └── SecurityConfig.java
+│
+├── controller
+│   ├── AuthController.java
+│   └── UserController.java
+│
+├── dto
+│   ├── AuthResponse.java
+│   ├── LoginRequest.java
+│   └── RegisterRequest.java
+│
+├── entity
+├── repository
+├── service
+└── RoleBasedAccessControlApplication.java
+```
+
+---
+
+# Features
+
+## Authentication
+
+* User Registration
+* User Login
+* JWT Token Generation
+* Secure API Access
+
+## Authorization
+
+* ROLE_ADMIN
+* ROLE_USER
+* Endpoint level access control
+
+---
+
+# API Endpoints
+
+## Register User
+
+### POST `/auth/register`
+
+```json
+{
+  "name": "Nikhil",
+  "email": "nikhil@gmail.com",
+  "password": "123456"
+}
+```
+
+---
+
+## Login User
+
+### POST `/auth/login`
+
+```json
+{
+  "email": "nikhil@gmail.com",
+  "password": "123456"
+}
+```
+
+### Response
+
+```json
+{
+  "token": "your_jwt_token"
+}
+```
+
+---
+
+## Access Protected API
+
+### GET `/user/profile`
+
+Add JWT token in Header:
+
+```bash
+Authorization: Bearer your_jwt_token
+```
+
+---
+
+# application.properties
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/rbac_db
+spring.datasource.username=root
+spring.datasource.password=root
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+server.port=8080
+```
+
+---
+
+# JWT Secret Key
+
+Use a secure 256-bit secret key.
+
+---
+
+# How to Run the Project
+
+## Clone Repository
+
+```bash
+git clone https://github.com/your-username/RoleBasedAccessControl.git
+```
+
+## Open Project
+
+Import the project into:
+
+* Eclipse
+* IntelliJ IDEA
+---
+
+## Configure Database
+
+Create MySQL database:
+
+```sql
+CREATE DATABASE rbac_db;
+```
+
+Update database credentials inside:
+
+```properties
+application.properties
+```
+
+---
+
+## Run Application
+
+Using Maven:
+
+```bash
+mvn spring-boot:run
+```
+
+Or run:
+
+```bash
+RoleBasedAccessControlApplication.java
+```
+
+---
+
+# Testing with Postman
+
+## Register
+
+```http
+POST http://localhost:8080/auth/register
+```
+
+## Login
+
+```http
+POST http://localhost:8080/auth/login
+```
+
+## Protected API
+
+```http
+GET http://localhost:8080/user/profile
+```
+
+Add Header:
+
+```bash
+Authorization: Bearer your_token
+```
+
+---
+
+# Security Flow
+
+1. User Registers
+2. User Logs In
+3. JWT Token Generated
+4. Client Stores Token
+5. Token Sent in Authorization Header
+6. Spring Security Validates Token
+7. Access Granted Based on Role
+---
+# License
+
+This project is developed for learning and educational purposes.
