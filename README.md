@@ -225,6 +225,3 @@ Authorization: Bearer your_token
 6. Spring Security Validates Token
 7. Access Granted Based on Role
 ---
-# License
-
-This project is developed for learning and educational purposes.
